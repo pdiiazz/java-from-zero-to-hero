@@ -136,6 +136,10 @@ reinterpretation of bits. The cast succeeds here because the object really is a
 
 ### Checks and GC instead of manual memory management
 
+An `int[]` is a fixed-length array (`m02-07-arrays`). A `try` block runs code
+that may fail; `catch (ArrayIndexOutOfBoundsException e)` runs only when that
+specific failure occurs (`m08-01-exceptions`).
+
 ```java title="Safety.java"
 public class Safety {
     public static void main(String[] args) {

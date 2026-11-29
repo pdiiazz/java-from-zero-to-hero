@@ -21,8 +21,9 @@ module path).
 
 Every Java 25 program already participates. Classpath code lives in the
 **unnamed module**; code with a `module-info.java` lives in a named module. The
-distinction explains why reflection that works on the classpath can fail in a
-module, and why `import module java.sql;` (JEP 511, permanent in Java 25) does not
+distinction explains why reflection — code that inspects classes at run time
+(`m05-05-reflection`) — that works on the classpath can fail in a module, and why
+`import module java.sql;` (JEP 511, permanent in Java 25) does not
 replace `requires java.sql;`. Only JDK tools are used here.
 
 ## Syntax
@@ -228,7 +229,8 @@ type is inaccessible. Use it only when the type really is part of your API.
 
 **Reflection can find a member and still be unable to use it.**
 `getDeclaredMethod` works on a non-exported package, but `setAccessible(true)`
-throws `InaccessibleObjectException`. `opens p;` permits deep reflection;
+fails with an `InaccessibleObjectException`; catching failures with `try`/`catch`
+is covered in `m08-01-exceptions`. `opens p;` permits deep reflection;
 `--add-opens` is a workaround, not a design. `opens` is not `exports`: it does
 not grant ordinary compile-time access, and `exports` does not expose non-public
 members.

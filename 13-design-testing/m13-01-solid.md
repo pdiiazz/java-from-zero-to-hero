@@ -54,27 +54,18 @@ Cohesion and coupling are the two words behind the acronym. **Cohesion** means "
 ```java title="Responsibilities.java"
 class Responsibilities {
     static final class Invoice {
-        final String id;
-        final int cents;
+        final String id; final int cents;
         Invoice(String id, int cents) { this.id = id; this.cents = cents; }
     }
-
     static final class Totals {
-        int withTax(Invoice invoice, int percent) {
-            return invoice.cents + invoice.cents * percent / 100;
-        }
+        int withTax(Invoice i, int percent) { return i.cents + i.cents * percent / 100; }
     }
-
     static final class Printer {
-        void print(Invoice invoice, int total) {
-            IO.println(invoice.id + " cents=" + total);
-        }
+        void print(Invoice i, int total) { IO.println(i.id + " cents=" + total); }
     }
-
     void main() {
         Invoice invoice = new Invoice("A-1", 1000);
-        int total = new Totals().withTax(invoice, 20);
-        new Printer().print(invoice, total);
+        new Printer().print(invoice, new Totals().withTax(invoice, 20));
     }
 }
 ```
@@ -92,26 +83,14 @@ A-1 cents=1200
 ### 2. Open/Closed: add a rule, not an `if`
 
 ```java title="Extend.java"
-interface Discount {
-    int apply(int cents);
-}
-
-final class Guest implements Discount {
-    public int apply(int cents) { return cents; }
-}
-
-final class Member implements Discount {
-    public int apply(int cents) { return cents * 90 / 100; }
-}
-
+interface Discount { int apply(int cents); }
+final class Guest implements Discount { public int apply(int c) { return c; } }
+final class Member implements Discount { public int apply(int c) { return c * 90 / 100; } }
 final class Checkout {
     private final Discount discount;
-
     Checkout(Discount discount) { this.discount = discount; }
-
     int total(int cents) { return discount.apply(cents); }
 }
-
 void main() {
     IO.println("guest=" + new Checkout(new Guest()).total(1000));
     IO.println("member=" + new Checkout(new Member()).total(1000));
@@ -132,25 +111,16 @@ A new `BulkDiscount` class can be added without touching `Checkout`. The class i
 ### 3. Dependency inversion: the policy owns the interface
 
 ```java title="Injected.java"
-interface Notifier {                 // defined for AlertService, not for a tool
-    void send(String message);
-}
-
+interface Notifier { void send(String message); } // owned by AlertService
 final class ConsoleNotifier implements Notifier {
     public void send(String message) { IO.println("console: " + message); }
 }
-
 final class AlertService {
     private final Notifier notifier;
-
     AlertService(Notifier notifier) { this.notifier = notifier; }
-
     void diskFull() { notifier.send("disk full"); }
 }
-
-void main() {
-    new AlertService(new ConsoleNotifier()).diskFull();
-}
+void main() { new AlertService(new ConsoleNotifier()).diskFull(); }
 ```
 
 ```bash title="Shell"

@@ -46,9 +46,3 @@ gives the matching worked answer.
   `docs/cheat-sheet-section-map.md`. The Spanish cheat sheet itself is a
   historical source, not a teaching text.
 
-## Reach the other skills
-
-All four course skills are model-invoked: `java-teacher` for a lesson,
-`java-exercise` for practice and correction, `java-mentor` for a design decision,
-and `java-debugger-teacher` for diagnosis. Hand off by naming the need; the other
-skill's description determines whether it fires.

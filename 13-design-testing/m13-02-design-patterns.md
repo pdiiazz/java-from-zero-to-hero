@@ -152,9 +152,7 @@ region=eu-west-1
 same=true
 ```
 
-The nested `Holder` class is not loaded until `getInstance()` first uses it. The JVM initializes a class once, under a lock, and publishes its `static final` field safely; both threads therefore see the same fully constructed object. There is no null check and no synchronization on the hot path. An `enum Config { INSTANCE; ... }` is the other good idiom: the JVM creates each
-enum constant once. A lazy `if (instance == null) instance = new Config();`
-is **not** thread-safe and is not acceptable here.
+The nested `Holder` class is not loaded until `getInstance()` first uses it. The JVM initializes a class once, under a lock, and publishes its `static final` field safely; both threads therefore see the same fully constructed object. There is no null check and no synchronization on the hot path. An `enum Config { INSTANCE; ... }` is the other good idiom: the JVM creates each enum constant once. A lazy `if (instance == null) instance = new Config();` is **not** thread-safe and is not acceptable here.
 
 ## Gotchas
 
@@ -247,28 +245,6 @@ void main() {
 ```
 
 `Shout` implements `Message`, so callers can use it anywhere a `Message` is expected while the decoration stays invisible.
-
-### 4.
-
-```java title="Adapted.java"
-interface Sink { void write(String text); }
-
-final class Legacy {
-    void log(String text) { IO.println("legacy: " + text); }
-}
-
-final class LegacyAdapter implements Sink {
-    private final Legacy legacy = new Legacy();
-    public void write(String text) { legacy.log(text); }
-}
-
-void main() {
-    Sink sink = new LegacyAdapter();
-    sink.write("ready");
-}
-```
-
-The adapter translates the new method name into the old one. The rest of the program only knows `Sink`.
 
 ## References
 

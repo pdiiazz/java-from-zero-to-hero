@@ -113,7 +113,7 @@ class Illegal<T> {
     }
 
     boolean check(Object value) {
-        return value instanceof T;   // error: illegal generic type
+        return value instanceof T;   // error: T is not a runtime type
     }
 }
 ```
@@ -121,8 +121,8 @@ class Illegal<T> {
 ```text title="Compiler diagnostic (abridged)"
 error: unexpected type
   required: class
-  found:    type variable T
-error: illegal generic type for instanceof
+  found:    type parameter T
+error: Object cannot be safely cast to T
 ```
 
 A `Class<T>` token passed to the constructor, or a check against a concrete

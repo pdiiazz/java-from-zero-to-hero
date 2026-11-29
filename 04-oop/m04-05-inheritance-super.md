@@ -292,23 +292,22 @@ Pass the label up so nothing is read before it exists:
 
 ```java title="Fixed.java"
 abstract class Task {
-    private final String label;
-
     Task(String label) {
-        this.label = label;
         System.out.println("Task label: " + label);
     }
 
-    String label() { return label; }
+    abstract String label();
 }
 
 final class EmailTask extends Task {
     EmailTask() { super("email"); }
+
+    @Override String label() { return "email"; }
 }
 ```
 
-`label()` is no longer abstract: the parent owns the value, so subclasses cannot
-disagree with it.
+The parent prints the value passed to it, so it never calls an overridden method
+while the subclass is still being built; `label()` stays abstract.
 
 ### 3.
 

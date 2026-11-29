@@ -40,11 +40,7 @@ JFR uses events and a recording:
 ```java title="JFR shape"
 import jdk.jfr.Event;
 import jdk.jfr.Recording;
-
-class Work extends Event {
-    int orderId;
-}
-
+class Work extends Event { int orderId; }
 Recording recording = new Recording();
 recording.enable(Work.class);
 recording.start();
@@ -68,18 +64,12 @@ jfr summary work.jfr      # overview of a recorded file
 ### 1. java.util.logging with a predictable format
 
 ```java title="Orders.java"
-import java.util.logging.ConsoleHandler;
-import java.util.logging.Formatter;
-import java.util.logging.Level;
-import java.util.logging.LogRecord;
-import java.util.logging.Logger;
-
+import java.util.logging.*;
 final class ShortFormatter extends Formatter {
     @Override public String format(LogRecord record) {
         return record.getLevel() + " " + record.getMessage() + System.lineSeparator();
     }
 }
-
 void main() {
     Logger logger = Logger.getLogger("com.example.orders");
     logger.setUseParentHandlers(false);          // avoid the root console handler
@@ -88,7 +78,6 @@ void main() {
     handler.setLevel(Level.INFO);
     handler.setFormatter(new ShortFormatter());
     logger.addHandler(handler);
-
     logger.log(Level.INFO, "order 42 total 19.99");
     logger.log(Level.FINE, () -> "expensive detail");
 }
@@ -108,29 +97,18 @@ The `FINE` message never appears: the logger blocks it before the supplier is ca
 
 ```java title="Trace.java"
 import java.nio.file.Path;
-import jdk.jfr.Description;
-import jdk.jfr.Event;
-import jdk.jfr.Label;
-import jdk.jfr.Recording;
-
-@Label("Order charged")
-@Description("Time spent charging one order")
-class OrderCharged extends Event {
-    @Label("Order id")
-    int orderId;
-}
-
+import jdk.jfr.*;
+@Label("Order charged") @Description("Time spent charging one order")
+class OrderCharged extends Event { @Label("Order id") int orderId; }
 void main() throws Exception {                 // exception handling: m08-01-exceptions
     try (Recording recording = new Recording()) {
         recording.setName("order-demo");
         recording.enable(OrderCharged.class);
         recording.start();
-
         OrderCharged event = new OrderCharged();
         event.begin();
         event.orderId = 42;
         event.commit();
-
         recording.stop();
         Path file = Path.of("order.jfr");
         recording.dump(file);
@@ -152,12 +130,12 @@ wrote order.jfr
 
  Event Type              Count
 ==============================
- OrderCharged                1
+ Trace$OrderCharged          1
 ```
 
 `begin()` and `commit()` capture a duration as well as the field value. The recording is closed automatically by try-with-resources (covered in `m08-02-try-with-resources`), and `summary` shows that the event was captured.
 
-### 3. Inspect live state with JShell and a thread dump
+### 3. Inspect live state with JShell
 
 ```bash title="Shell"
 jshell
@@ -178,23 +156,7 @@ jshell> |    int attempts = 3
 jshell> |  Goodbye
 ```
 
-JShell keeps values until `/reset`, which makes it a fast way to test a suspicious expression. For a process that is already running, a thread dump
-shows what each thread is doing:
-
-```bash title="Shell"
-jcmd 1234 Thread.print
-```
-
-```text title="Expected output (excerpt)"
-1234:
-2026-11-29 10:15:30
-Full thread dump OpenJDK 64-Bit Server VM:
-
-"main" #1 prio=5 os_prio=0 tid=0x00007f... nid=0x1234 waiting on condition
-   java.lang.Thread.State: WAITING
-```
-
-The excerpt is illustrative: real thread ids, timestamps and frames depend on the process. Read the thread name and its `Thread.State` first, then follow the stack frames.
+JShell keeps values until `/reset`, which makes it a fast way to test a suspicious expression. For a process that is already running, use `jcmd <pid> Thread.print` from the Syntax section; read the thread name and its `Thread.State` first, then follow the stack frames. Real ids and timestamps depend on the process.
 
 ## Gotchas
 
@@ -235,15 +197,6 @@ Write `OneEvent.java` based on the JFR example: record a single `OrderCharged` e
 
 ```text title="Expected output"
 wrote trace.jfr
-```
-
-### 4. Inspect with JShell
-
-In JShell, set `int retries = 2;`, then run `/vars`. What line does JShell show
-for `retries`?
-
-```text title="Expected output"
-|    int retries = 2
 ```
 
 ## Solutions
@@ -295,18 +248,6 @@ void main() throws Exception {
 ```
 
 Enabling the event class before `start()` tells JFR to record it. The file name comes from `Path.of`, not from JFR itself.
-
-### 4.
-
-```text title="JShell session"
-jshell> int retries = 2;
-retries ==> 2
-
-jshell> /vars
-|    int retries = 2
-```
-
-`/vars` lists current variables with their types and values; `/reset` clears them when the session state becomes confusing.
 
 ## References
 

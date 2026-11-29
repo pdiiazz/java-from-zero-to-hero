@@ -156,9 +156,7 @@ parsed=2026-11-29
 
 ## Gotchas
 
-**`LocalDate` is not a timestamp.** It has no time and no zone, so it cannot tell you an exact instant. Do not use it to record when an event happened; use `Instant` or `ZonedDateTime` for that.
-
-**An `Instant` is always UTC.** Its `toString()` ends in `Z`. Printing it does not show the user's local time; convert with `atZone(ZoneId)` or `ZoneId.systemDefault()` when displaying it.
+**A `LocalDate` is not a timestamp, and an `Instant` is always UTC.** A `LocalDate` has no time and no zone, so it cannot tell you an exact instant; use `Instant` or `ZonedDateTime` to record when something happened. An `Instant` prints with a trailing `Z`; convert it with `atZone(ZoneId)` or `ZoneId.systemDefault()` to show a user's local time.
 
 **`Duration` and `Period` answer different questions.** `Duration.between` needs time information, and `Period.between` works on dates. A `Period` of one month is not a fixed number of hours, so you cannot safely convert one to the other without a date and a zone.
 

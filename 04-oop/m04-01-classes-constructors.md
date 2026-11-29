@@ -13,7 +13,8 @@ minutes: 30
 ## Why it exists
 
 So far data lived in loose variables. A **class** bundles related data and
-behavior into a new type; an **object** is one value of that type. The words used
+behavior into a new type; an **object** is one instance of that type with its own
+fields. `Point` is a type; `new Point(1, 2)` creates a value. The other words used
 all module long:
 
 - **Field** — a named value stored in an object (`int x`), its state.
@@ -21,8 +22,6 @@ all module long:
   and change its fields.
 - **Constructor** — a block run by `new` to give the object a valid starting
   state before anyone uses it.
-- **Object** — one instance, with its own fields. `Point` is a type; `new
-  Point(1, 2)` creates a value.
 
 A constructor replaces "I hope somebody sets the fields later" with a guarantee.
 One class can reuse another by inheritance (covered in
@@ -52,19 +51,7 @@ statement; Java 25 relaxes that rule (covered in `m04-05-inheritance-super`).
 The `static` in `main` means the method belongs to the class, not an object
 (covered in `m04-03-static-final-init`).
 
-```java title="Main.java"
-public class Main {
-    public static void main(String[] args) {
-        Counter c = new Counter(5);
-        c.tick();
-        System.out.println("value: " + c.value());
-    }
-}
-```
-
-```text title="Output"
-value: 6
-```
+In a `main`, `new Counter(5)`, `tick()` and `value()` print `value: 6`.
 
 Three rules: a constructor has the class's name and **no return type**; declaring
 any constructor removes the compiler's free no-argument one; `this.field` picks
@@ -73,8 +60,6 @@ the field when a parameter has the same name.
 ## Examples
 
 ### A point that can move
-
-Both constructors share one place that sets the fields.
 
 ```java title="Point.java"
 public class Point {
@@ -138,39 +123,6 @@ a=9
 c=1
 ```
 
-### The constructor you did not write
-
-With no constructor, `new Empty()` works because the compiler supplies an empty
-one. Adding `Labeled(String)` removes that free constructor.
-
-```java title="Empty.java"
-public class Empty { }
-```
-
-```java title="Labeled.java"
-public class Labeled {
-    private String label;
-    public Labeled(String label) { this.label = label; }
-    public String label() { return label; }
-}
-```
-
-```java title="EmptyMain.java"
-public class EmptyMain {
-    public static void main(String[] args) {
-        System.out.println("empty: " + (new Empty() != null));
-        System.out.println("label: " + new Labeled("ready").label());
-    }
-}
-```
-
-```text title="Output"
-empty: true
-label: ready
-```
-
-`new Labeled()` would not compile: the only constructor needs a `String`.
-
 ## Gotchas
 
 **A class is not an object.** `Point` is a type; `new Point()` is a value. You
@@ -184,9 +136,6 @@ no `Labeled()`.
 
 **A constructor has no return type.** `void Point(int x)` is an ordinary method;
 `new Point(x)` never calls it.
-
-**Fields start at default values.** `0`, `false`, `null` until assigned; the exact
-order is covered in `m04-03-static-final-init`.
 
 ## Exercises
 

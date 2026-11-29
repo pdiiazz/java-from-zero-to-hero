@@ -4,11 +4,10 @@
 
 ### Course skills
 
-The four course skills live in `.opencode/skills/` (`java-teacher`,
-`java-exercise`, `java-mentor`, `java-debugger-teacher`). They share
+The four course skills live in `.opencode/skills/`. Reach
 [`.opencode/course-reference.md`](.opencode/course-reference.md) for topic lookup
-and interaction rules. Java facts stay in the topic docs; skills point to topic
-ids.
+and interaction rules when a learner needs a lesson, exercises or correction, a
+core-Java design decision, or a bug diagnosis.
 
 ### Issue tracker
 

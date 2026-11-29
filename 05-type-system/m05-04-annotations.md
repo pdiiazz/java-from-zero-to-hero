@@ -62,7 +62,7 @@ import java.lang.annotation.Repeatable;
 @Repeatable(Tags.class)
 public @interface Tag { String value(); }
 
-public @interface Tags { Tag[] value(); }
+@interface Tags { Tag[] value(); }   // container, in the same file
 ```
 
 ## Examples

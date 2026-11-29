@@ -4,8 +4,7 @@ description: Lesson — teach a core-Java topic from the course docs. Use when a
 ---
 
 Read [`../../course-reference.md`](../../course-reference.md) for topic lookup and
-interaction rules. Java facts come from topic docs only; this skill carries the
-lesson steps.
+interaction rules, then follow these steps.
 
 **Completion criterion:** the learner can state the concept and one gotcha in
 their own words.

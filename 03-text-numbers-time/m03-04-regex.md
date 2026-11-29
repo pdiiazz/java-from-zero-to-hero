@@ -146,9 +146,7 @@ quoted=\Qa+b\E
 
 **`split` takes a regular expression, so escape a literal dot.** Calling `"one.two".split(".")` uses `.` as "any character" and returns an empty array. Write `"one.two".split("\\.")`, or use `Pattern.quote(".")` if the separator is built at run time.
 
-**Greedy quantifiers take more than you expect.** `.*` consumes as much as it can, so `<(.+)>` on `<a><b>` captures `a><b`, not `a`. Prefer a narrower class such as `[^>]+` when you mean "up to the next `>`".
-
-**Nested quantifiers can backtrack catastrophically.** A pattern such as `(a+)+b` makes the engine try exponentially many ways to split a long run of `a`s when `b` is missing. Keep patterns linear where possible; never build a regex from untrusted input without bounding its length.
+**Quantifiers can be greedy and can backtrack.** `.*` consumes as much as it can, so `<(.+)>` on `<a><b>` captures `a><b`, not `a`; prefer a narrower class such as `[^>]+` when you mean "up to the next `>`". Worse, nested quantifiers such as `(a+)+b` make the engine try exponentially many splits when `b` is missing, so keep patterns linear and bound any input you do not trust.
 
 **Regex is not an HTML or JSON parser.** It cannot reliably handle nesting, alternate valid formats and escaped delimiters. Use a real parser for those formats; `m09-05-json` covers JSON in this course.
 

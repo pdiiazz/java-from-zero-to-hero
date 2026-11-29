@@ -73,7 +73,6 @@ class Square extends Shape {
     Square(int side) { super("square"); this.side = side; }
     @Override public int area() { return side * side; }
 }
-
 public class SquareMain {
     public static void main(String[] args) {
         Shape s = new Square(3);
@@ -101,7 +100,6 @@ interface Drawable {
         draw();
     }
 }
-
 class Robot implements Drawable, Movable {
     private int x;
     @Override public void draw() { System.out.println("robot draws at " + x); }
@@ -111,7 +109,6 @@ class Robot implements Drawable, Movable {
     }
     @Override public int step() { return 1; }
 }
-
 public class RobotMain {
     public static void main(String[] args) {
         Robot r = new Robot();
@@ -132,39 +129,10 @@ movable
 A static interface method is called through the interface: `r.kind()` would not
 compile.
 
-### When two defaults disagree
-
-Two interfaces with the same default force the class to choose, or combine them
-with `InterfaceName.super.method()`.
-
-```java title="MiddleMain.java"
-interface Left { default String code() { return "L"; } }
-interface Right { default String code() { return "R"; } }
-
-class Middle implements Left, Right {
-    @Override public String code() { return Left.super.code() + Right.super.code(); }
-}
-
-public class MiddleMain {
-    public static void main(String[] args) {
-        System.out.println(new Middle().code());
-    }
-}
-```
-
-```text title="Output"
-LR
-```
-
-A method declared directly in the class wins over either default.
-
 ## Gotchas
 
 **Extend one class, implement many interfaces.** Java has no multiple inheritance
 of instance state; use composition or interfaces for extra roles.
-
-**Interface fields are constants.** `int LIMIT = 10;` in an interface means
-`public static final`; do not use one as a bag of constants.
 
 **Class methods beat default methods.** A concrete superclass method with the
 same signature wins over an interface default.
@@ -220,12 +188,10 @@ abstract class Employee {
     abstract int pay();
     String summary() { return name + ": " + pay(); }
 }
-
 class Hourly extends Employee {
     Hourly(String name) { super(name); }
     @Override int pay() { return 20; }
 }
-
 public class EmployeeMain {
     public static void main(String[] args) {
         Employee e = new Hourly("Ada");
@@ -243,11 +209,9 @@ interface Speakable {
     String speak();
     default String introduce() { return "I say " + speak(); }
 }
-
 class Cat implements Speakable {
     @Override public String speak() { return "meow"; }
 }
-
 public class CatMain {
     public static void main(String[] args) {
         System.out.println(new Cat().introduce());
@@ -262,7 +226,6 @@ public class CatMain {
 ```java title="ResolvedMain.java"
 interface Left { default String code() { return "L"; } }
 interface Right { default String code() { return "R"; } }
-
 class Middle implements Left, Right {
     @Override public String code() { return Left.super.code() + Right.super.code(); }
 }

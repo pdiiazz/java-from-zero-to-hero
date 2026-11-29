@@ -61,7 +61,6 @@ class Dog extends Animal {
 class Cat extends Animal {
     @Override String speak() { return "meow"; }
 }
-
 public class DispatchMain {
     public static void main(String[] args) {
         Animal a = new Dog();
@@ -90,7 +89,6 @@ class Report {
     String body() { return "body"; }
     String render() { return header() + ": " + body(); }
 }
-
 class AuditReport extends Report {
     @Override String header() { return "Audit"; }
     @Override String body() { return super.body() + " (checked)"; }
@@ -109,8 +107,8 @@ Report: body
 Audit: body (checked)
 ```
 
-`AuditReport` inherits `render()`, but its unqualified `header()` and `body()`
-calls dispatch to the overrides on `this`.
+`AuditReport` inherits `render()`, but its `header()` and `body()` calls dispatch
+to the overrides on `this`.
 
 ### Static methods are chosen by the variable type
 
@@ -138,9 +136,6 @@ selects the hidden version.
 
 **Overriding is not overloading.** Same name, different parameters means a new
 method; `@Override` catches it.
-
-**`private` methods are not overridden.** A subclass method with the same
-signature is a different method that happens to share the name.
 
 **Visibility cannot be reduced.** A public parent method cannot become
 package-private in the subclass; widening access is allowed.

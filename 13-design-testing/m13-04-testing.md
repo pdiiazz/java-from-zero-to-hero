@@ -5,7 +5,7 @@ order: 4
 title: Testing with JUnit 5
 since: java-8
 java_version: 25
-prerequisites: [m13-01-solid, m13-03-logging-diagnostics]
+prerequisites: [m13-01-solid, m13-02-design-patterns, m13-03-logging-diagnostics]
 minutes: 35
 ---
 
@@ -187,18 +187,6 @@ Write `NegativeTest.java` that uses `assertThrows` on `new Total().withTax(1000,
 PASS rejectsNegativePercent
 ```
 
-### 4. Enable the built-in assertion
-
-Write `AssertDemo.java` with `assert 1 + 1 == 2 : "math broke";` followed by `IO.println("ok")`. Run it with the flag that enables assertions.
-
-```bash title="Shell"
-java -ea AssertDemo.java
-```
-
-```text title="Expected output"
-ok
-```
-
 ## Solutions
 
 ### 1.
@@ -256,17 +244,6 @@ class NegativeTest {
 ```
 
 The lambda is the code under test; `assertThrows` fails the test if it does not throw the expected type.
-
-### 4.
-
-```java title="AssertDemo.java"
-void main() {
-    assert 1 + 1 == 2 : "math broke";
-    IO.println("ok");
-}
-```
-
-`-ea` enables assertions; the condition is true, so no `AssertionError` is thrown and `ok` is printed. Without `-ea` the assertion is ignored and the output would be the same.
 
 ## References
 

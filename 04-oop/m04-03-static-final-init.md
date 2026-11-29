@@ -18,9 +18,9 @@ means "assign once", so a field must be set by its declaration or by every
 constructor and never assigned again. `static final` is the usual named
 constant.
 
-The **initialization order** matters: class state is set once, instance state is
-set per object before the constructor body. That explains why a constructor can
-use an initialized field, and why reading too early gives `0`, `false` or `null`.
+The **initialization order** matters: class state is set once, instance state per
+object before the constructor body. Reading too early gives `0`, `false` or
+`null`.
 
 ## Syntax
 
@@ -34,19 +34,10 @@ public class Limits {
 }
 ```
 
-`Limits.used()` calls a static method; it has no `this` and cannot read an
-instance field without an object. Constants conventionally use UPPER_SNAKE_CASE.
-A **blank final** has no initializer but must be assigned by each constructor:
-
-```java title="Id.java"
-public class Id {
-    private final int number;
-    public Id(int number) { this.number = number; }
-    public int number() { return number; }
-}
-```
-
-`final` stops rebinding a reference, not changing the object it refers to.
+`Limits.used()` is called on the class; constants use UPPER_SNAKE_CASE.
+A **blank final** such as `private final int number;` has no initializer but
+must be assigned by each constructor. `final` stops rebinding a reference, not
+changing the object it refers to.
 Arrays are covered in `m02-07-arrays`:
 
 ```java title="FinalArray.java"
@@ -98,29 +89,6 @@ b=2
 total=2
 ```
 
-`++total` adds one and returns the new value; all objects read the same slot.
-
-### `final` protects the binding, not the contents
-
-```java title="Scores.java"
-public class Scores {
-    public static void main(String[] args) {
-        final int[] scores = {4, 5};
-        scores[1] = 7;
-        System.out.println("first=" + scores[0]);
-        System.out.println("second=" + scores[1]);
-    }
-}
-```
-
-```text title="Output"
-first=4
-second=7
-```
-
-To fix the contents too, the type must be immutable (covered in
-`m04-02-encapsulation-access`).
-
 ### Watch the order
 
 Static code runs once; instance code runs per object before the constructor
@@ -152,9 +120,6 @@ field + instance block + constructor
 ```
 
 ## Gotchas
-
-**Static members are shared.** Two objects do not get two copies of a static
-field; use one only when a single class-wide value is intended.
 
 **A static method has no `this`.** It cannot call an instance method without an
 object. `main` is static (covered in `m00-01-run-java`).

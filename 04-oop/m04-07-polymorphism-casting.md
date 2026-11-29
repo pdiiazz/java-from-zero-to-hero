@@ -18,10 +18,9 @@ own way. Dispatch (`m04-06-method-dispatch`) is the mechanism; polymorphism is
 what you get from using it. One method that accepts `Shape` can process squares
 and rectangles without an `if` per kind.
 
-Sometimes you need a subtype-only method. A **cast** asks Java to look at a
-reference as another type. Casting *up* is always allowed; casting *down* is
-checked at runtime and can throw `ClassCastException` (covered in
-`m08-01-exceptions`).
+A **cast** asks Java to view a reference as another type. Casting *up* is always
+allowed; casting *down* is checked at runtime and can throw `ClassCastException`
+(covered in `m08-01-exceptions`).
 
 ## Syntax
 
@@ -42,21 +41,18 @@ abstract class Shape {
     String name() { return name; }
     abstract int area();
 }
-
 class Square extends Shape {
     private final int side;
     Square(int side) { super("square"); this.side = side; }
     @Override int area() { return side * side; }
     int side() { return side; }
 }
-
 class Rectangle extends Shape {
     private final int width;
     private final int height;
     Rectangle(int w, int h) { super("rectangle"); width = w; height = h; }
     @Override int area() { return width * height; }
 }
-
 class Circle extends Shape {
     private final int radius;
     Circle(int radius) { super("circle"); this.radius = radius; }
@@ -118,8 +114,7 @@ radius=5
 not a circle
 ```
 
-Java 25 also allows `if (s instanceof Circle c)`, covered in
-`m04-13-pattern-matching`.
+Java 25 also allows `if (s instanceof Circle c)` (`m04-13-pattern-matching`).
 
 ### A cast that fails
 
@@ -155,9 +150,6 @@ same object; no fields are rewritten.
 **`instanceof null` is `false`.** Casting `null` itself is harmless, but calling a
 method on it throws `NullPointerException`.
 
-**Reference casts are not numeric conversions.** `(int) 3.9` truncates (covered
-in `m02-04-conversions`); `(Circle) s` checks an object's type.
-
 **Repeated downcasts are a design smell.** If everyone needs `radius()`, the
 supertype is missing a method; add it there and let dispatch work.
 
@@ -176,8 +168,7 @@ rectangle=15
 ### 2. Guard a downcast
 
 Given `Shape a = new Square(4);` and `Shape b = new Rectangle(2, 6);`, check
-`instanceof Square` before casting. Print `side=4` for `a`, `not a square` for
-`b`.
+`instanceof Square` before casting; print `side=4` for `a`, `not a square` for `b`.
 
 ```text title="Expected output"
 side=4

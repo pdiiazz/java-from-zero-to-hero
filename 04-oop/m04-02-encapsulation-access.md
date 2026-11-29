@@ -110,36 +110,6 @@ public class PackageMain {
 cost: $1.25
 ```
 
-### `protected` for subclasses
-
-A protected method is hidden from unrelated code but can be overridden by a
-subclass. `extends` and `@Override` come from `m04-05-inheritance-super` and
-`m04-06-method-dispatch`.
-
-```java title="TicketMain.java"
-class Ticket {
-    protected int price() { return 10; }
-    public String describe() { return "ticket: " + price(); }
-}
-
-class StudentTicket extends Ticket {
-    @Override
-    protected int price() { return 5; }
-}
-
-public class TicketMain {
-    public static void main(String[] args) {
-        System.out.println(new Ticket().describe());
-        System.out.println(new StudentTicket().describe());
-    }
-}
-```
-
-```text title="Output"
-ticket: 10
-ticket: 5
-```
-
 ## Gotchas
 
 **No modifier means package access, not private.** Any class in the same package
