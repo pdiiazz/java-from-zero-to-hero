@@ -21,7 +21,6 @@ Thumbs.db
 skills-lock.json
 
 # Dropped authoring artifacts (kept locally, not published)
-Java0aAvanzadoCheatSheet.md
 docs/agents/clickup-rebuild-plan.md
 docs/agents/pending-ticket-*.md
 docs/wayfinder/curriculum-draft.md
