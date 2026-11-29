@@ -14,5 +14,5 @@
 
 ## After
 
-- [ ] Move `Baseline` to the new LTS in `docs/java-version-matrix.md` and set `java_version` in `_template.md`
+- [ ] Move `Baseline` to the new LTS in `docs/java-version-matrix.md` and set `java_version` in `docs/_template.md`
 - [ ] Check every link in `README.md` resolves

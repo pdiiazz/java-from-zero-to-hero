@@ -1,10 +1,11 @@
 # Cheat-sheet section map
 
-The Spanish cheat sheet (`Java0aAvanzadoCheatSheet.md`, 58 numbered sections) is
-the coverage baseline. Every section is mapped below to a course topic id or to
-an explicit omission. The sheet itself stays a historical source: the course
-teaches Java 25 in English, with snippets and exercises rather than a reference
-dump.
+This is the course's coverage baseline: the 58 numbered sections of a Spanish
+cheat sheet that is no longer published in this repo. Every section is mapped
+below to a course topic id or to an explicit omission, so the map stands on its
+own as a record of what was covered and what was deliberately left out. The
+course teaches Java 25 in English, with snippets and exercises rather than a
+reference dump.
 
 ## Section → topic map
 

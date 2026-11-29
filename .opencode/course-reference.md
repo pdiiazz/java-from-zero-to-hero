@@ -43,6 +43,6 @@ gives the matching worked answer.
   sockets and WebSocket servers are a later path. Gradle and Jackson appear only
   as documented snippets (`m01-06-gradle`, `m09-05-json`).
 - For the coverage baseline and deliberate omissions, read
-  `docs/cheat-sheet-section-map.md`. The Spanish cheat sheet itself is a
-  historical source, not a teaching text.
+  `docs/cheat-sheet-section-map.md`. It is a planning record, not a teaching
+  text.
 
