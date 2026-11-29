@@ -46,9 +46,8 @@ The modules below follow a path from the platform and language basics to collect
 
 ## For AI agents and contributors
 
-Four course skills teach, drill, advise on and debug the topics in this repo.
-Their canonical files live in `.agents/skills/java-*`; OpenCode, Claude Code and
-Codex discover them through symlinks ([layout](docs/agents/course-skills.md)).
+Four course skills live in `.agents/skills/java-*`: they teach, drill, advise on
+and debug the topics in this repo.
 
 - [java-teacher](.agents/skills/java-teacher/SKILL.md) — **Lesson**: teach a core-Java topic from the course docs; use when learning a concept.
 - [java-exercise](.agents/skills/java-exercise/SKILL.md) — **Practice**: create or grade exercises for a topic; use when drilling what you learned.
