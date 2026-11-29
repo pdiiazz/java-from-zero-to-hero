@@ -1,0 +1,3 @@
+interface:
+  display_name: "Java Debugger Teacher"
+  short_description: "Diagnose a Java bug and teach the mechanism"

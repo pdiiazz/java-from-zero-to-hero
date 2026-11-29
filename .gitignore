@@ -13,7 +13,11 @@ Thumbs.db
 .env
 
 # Local agent authoring tools (not part of the course)
-.agents/
+.agents/*
+!.agents/course-reference.md
+!.agents/skills/
+.agents/skills/*
+!.agents/skills/java-*/
 skills-lock.json
 
 # Dropped authoring artifacts (kept locally, not published)

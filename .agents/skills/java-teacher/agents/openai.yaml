@@ -1,0 +1,3 @@
+interface:
+  display_name: "Java Teacher"
+  short_description: "Teach one core-Java topic from the course docs"

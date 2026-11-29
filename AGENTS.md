@@ -4,10 +4,12 @@
 
 ### Course skills
 
-The four course skills live in `.opencode/skills/`. Reach
-[`.opencode/course-reference.md`](.opencode/course-reference.md) for topic lookup
-and interaction rules when a learner needs a lesson, exercises or correction, a
-core-Java design decision, or a bug diagnosis.
+The four course skills are canonical at `.agents/skills/java-*`, with native
+discovery symlinks for OpenCode, Claude Code and Codex. Reach
+[`.agents/course-reference.md`](.agents/course-reference.md) for topic lookup and
+interaction rules when a learner needs a lesson, exercises or correction, a
+core-Java design decision, or a bug diagnosis. See
+[`docs/agents/course-skills.md`](docs/agents/course-skills.md) for the layout.
 
 ### Issue tracker
 

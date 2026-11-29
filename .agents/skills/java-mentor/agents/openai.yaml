@@ -1,0 +1,3 @@
+interface:
+  display_name: "Java Mentor"
+  short_description: "Advise on a core-Java design trade-off"
