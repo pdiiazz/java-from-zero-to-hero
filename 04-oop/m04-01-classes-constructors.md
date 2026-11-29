@@ -131,8 +131,8 @@ cannot call `moveBy` on the class name.
 **Assignment shares the object.** After `Cell b = a;` both names refer to one
 object. Use `new` for an independent copy.
 
-**One constructor removes the free one.** A class with only `Labeled(String)` has
-no `Labeled()`.
+**One constructor removes the free one.** A class with only `Point(int, int)` has
+no `Point()`.
 
 **A constructor has no return type.** `void Point(int x)` is an ordinary method;
 `new Point(x)` never calls it.

@@ -17,8 +17,9 @@ Every class inherits from `java.lang.Object` (covered in
 are identity-based; a value class needs value equality instead.
 
 **Overriding `equals` requires overriding `hashCode` with a consistent
-implementation.** Hash collections (`m06-01-collection-contracts`) use hashes to
-locate objects; equal objects with different hashes can become unreachable. The
+implementation.** Hash collections (covered in `m06-01-collection-contracts`)
+use hashes to locate objects; equal objects with different hashes can become
+unreachable. The
 contract is in the official [`java.lang.Object` API](https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Object.html)
 and [JLS §8.4.8](https://docs.oracle.com/javase/specs/jls/se25/html/jls-8.html).
 
@@ -46,7 +47,7 @@ public final class Point {
 
 The parameter must be `Object`, or this is a new overload; `@Override` catches
 that. The shorter `other instanceof Point p` form is covered in
-`m04-13-pattern-matching`; annotations in `m05-04-annotations`.
+`m04-13-pattern-matching`; annotations are covered in `m05-04-annotations`.
 
 `equals` must be reflexive, symmetric, transitive, consistent, and `false` for
 `null`. Matching `hashCode`: equal objects **must** share a hash; unequal ones may
