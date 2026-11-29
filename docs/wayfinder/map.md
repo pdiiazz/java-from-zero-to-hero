@@ -9,15 +9,16 @@
 ## Destination
 
 Ship the **blueprint, the repo skeleton and one golden-sample topic** for a Java
-course that takes a competent programmer from zero Java to advanced core Java.
-The full course body is a separate, later effort; this map ends when the
-standard is set and repeatable.
+course that takes a learner from their first program to advanced core Java.
+The blueprint and standard were set here; the full course body is now being
+built under ClickUp spec `1an27bp9paq`, which supersedes the original audience
+decision D1.
 
 ## Locked decisions
 
 | #   | Decision | Answer |
 | --- | -------- | ------ |
-| D1  | Audience | Programmers who already program, formal-course level. No programming basics. Every topic carries exercises, and advanced concepts get real depth. |
+| D1  | Audience | **Superseded:** zero to hero — learners new to programming and new to Java. Every topic carries exercises, and advanced concepts get real depth. The former "already program, no basics" audience was replaced by ClickUp spec `1an27bp9paq`. |
 | D2  | Language | English everywhere: prose, identifiers, comments, commit messages. |
 | D3  | Ceiling | Core Java only: language, JDK library, toolchain, testing. No frameworks. Spring is a separate future path; leave a seam, nothing more. |
 | D4  | Baseline | Java 25 LTS. No previews on the main track; preview appendix plus LTS-to-LTS upgrade path. |
@@ -49,6 +50,9 @@ standard is set and repeatable.
 
 ## Decisions so far
 
+- **Audience superseded**: D1's "already program" audience is replaced by the
+  zero-to-hero audience in ClickUp spec `1an27bp9paq`; the ids, paths and module
+  numbering stay unchanged.
 - **Syllabus approved by the user**: 14 modules, 66 topics + preview appendix.
 - Gradle in M01, JDBC in M10, pattern matching in M04, JSON and HTTP in M09.
 - Curriculum draft: `docs/wayfinder/curriculum-draft.md`.

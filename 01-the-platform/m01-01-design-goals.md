@@ -5,8 +5,8 @@ order: 1
 title: Java design goals
 since: java-1.0
 java_version: 25
-prerequisites: []
-minutes: 15
+prerequisites: [m00-01-run-java]
+minutes: 25
 ---
 
 ## Why it exists
@@ -62,7 +62,11 @@ conventions; your team's existing code may legitimately follow others.
 ## Syntax
 
 There is no new grammar in this topic. These declarations simply make the
-distinction between enforced rules and spelling conventions visible:
+distinction between enforced rules and spelling conventions visible. A **class**
+groups fields and methods; a **field** stores a value and a **method** is a named
+block of code (`m04-01-classes-constructors`). `private` limits access
+(`m04-02-encapsulation-access`), while `static` and `final` are covered in
+`m04-03-static-final-init`:
 
 ```java title="Contract.java"
 public final class Contract {                       // type: UpperCamelCase

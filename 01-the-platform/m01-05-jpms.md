@@ -5,7 +5,7 @@ order: 5
 title: JPMS modules
 since: java-9
 java_version: 25
-prerequisites: [m01-04-releases]
+prerequisites: [m01-01-design-goals, m01-04-releases]
 minutes: 25
 ---
 
@@ -27,7 +27,11 @@ replace `requires java.sql;`. Only JDK tools are used here.
 
 ## Syntax
 
-A module descriptor has no `package` declaration and sits at the source root:
+A module descriptor has no `package` declaration and sits at the source root.
+A **class** is a named container for fields and methods
+(`m04-01-classes-constructors`), and `public static void main(String[] args)` is
+the classic program entry point from `m00-01-run-java`; an **interface** is a
+contract of methods (`m04-08-abstract-vs-interface`):
 
 ```java title="module-info.java"
 module com.example.app {

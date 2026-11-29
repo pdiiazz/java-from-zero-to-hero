@@ -6,7 +6,7 @@ title: Releases and LTS
 since: java-25
 java_version: 25
 prerequisites: [m01-01-design-goals]
-minutes: 15
+minutes: 25
 ---
 
 ## Why it exists
@@ -68,7 +68,9 @@ $FEATURE.$INTERIM.$UPDATE.$PATCH(-$PRE)?+$BUILD(-$OPT)?
 | `$BUILD` | Implementor's build number | 13 |
 | `$OPT` | Optional information; "LTS" marks a long-term-support series | LTS |
 
-`java.lang.Runtime.Version` parses and compares these numbers element by
+`java.lang.Runtime.Version` is a standard-library type: a type is a named
+category of values and an object is a value created from a class
+(`m04-01-classes-constructors`). It parses and compares these numbers element by
 element; never compare version strings as decimal numbers (`25.0.10` sorts after
 `25.0.2`, not before it).
 

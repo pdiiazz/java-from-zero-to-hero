@@ -6,12 +6,9 @@ order: 5
 title: Inheritance and super
 since: java-1.0
 java_version: 25
-prerequisites: [m04-01-classes-constructors, m04-04-object-contract]
-minutes: 15
+prerequisites: [m04-01-classes-constructors, m04-04-object-contract, m08-01-exceptions]
+minutes: 25
 ---
-
-> Sample topic. Short on purpose: it shows the structure, tone and exercise
-> style of the course, not the final depth. Exercises are trimmed to three.
 
 ## Why it exists
 
@@ -28,9 +25,15 @@ Reach for composition (a field that holds the other object) when it merely
 *uses* it. Inheritance is the tighter coupling of the two: a change to the
 parent can break every subclass.
 
+A **class** is a named container for fields and methods
+(`m04-01-classes-constructors`): a **field** stores a value and a **method** is a
+named block of code. `super` names the parent class, and
+`throw new IllegalArgumentException(...)` reports a bad argument with an
+exception (`m08-01-exceptions`).
+
 ## Syntax
 
-```java
+```java title="Sub.java"
 class Sub extends Super {   // one parent only: Java has no multiple inheritance of state
     Sub(int x) {
         super(x);           // explicit constructor invocation, first statement*
@@ -111,7 +114,7 @@ public static void main(String[] args) {
 
 Output:
 
-```text
+```text title="Expected output"
 [ALERT] disk full -> ops@example.com
 ```
 
@@ -157,7 +160,7 @@ class Derived extends Base {
 
 Output when `new Derived()`:
 
-```text
+```text title="Expected output"
 Base constructor
 Derived constructor, field=ready
 ```
@@ -171,7 +174,7 @@ the next gotcha.
 while subclass fields are still their default values (`null`, `0`). If it calls a
 method the subclass overrides, it sees half-built state:
 
-```java
+```java title="HalfBuilt.java"
 abstract class Task {
     Task() { System.out.println("Task label: " + label()); }
     abstract String label();
@@ -213,7 +216,7 @@ whose constructor takes a radius and calls `super("circle")`.
 
 Expected output for `System.out.println(new Circle(2));`
 
-```text
+```text title="Expected output"
 circle(12.566370614359172)
 ```
 
@@ -234,6 +237,12 @@ class EmailTask extends Task {
 }
 ```
 
+Expected output after the fix:
+
+```text title="Expected output"
+Task label: email
+```
+
 ### 3. Validate before `super`
 
 `Metric(String kind, double value)` throws if `value` is negative. Write
@@ -242,7 +251,7 @@ invalid percent never reaches the `Metric` constructor.
 
 Expected output:
 
-```text
+```text title="Expected output"
 IllegalArgumentException: percent out of range: 140.0
 ```
 

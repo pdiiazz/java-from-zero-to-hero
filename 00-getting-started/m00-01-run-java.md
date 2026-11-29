@@ -47,6 +47,11 @@ public class Hello {
 }
 ```
 
+A **class** is a named container for code; you will write your own in
+`m04-01-classes-constructors`. Here `static` means the method belongs to the class
+rather than to one object (`m04-03-static-final-init`), and `String[]` is an array
+of text values (`m02-07-arrays`).
+
 A `public` class must live in a file with the same name when you compile with
 `javac`. `javac -d out Hello.java` writes `out/Hello.class`; `java -cp out Hello`
 runs it. Without `-d`, the class file lands next to the source. `java Hello`
@@ -117,6 +122,8 @@ quiet feedback.
 ## Examples
 
 ### Compile once, run with arguments
+
+The `for` loop repeats its body once for each argument (`m02-06-loops`).
 
 ```java title="Echo.java"
 public class Echo {

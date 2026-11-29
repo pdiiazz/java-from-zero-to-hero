@@ -5,7 +5,7 @@ order: 6
 title: Gradle with Kotlin DSL
 since: java-25
 java_version: 25
-prerequisites: [m00-01-run-java]
+prerequisites: [m00-01-run-java, m01-01-design-goals]
 minutes: 25
 ---
 
@@ -97,7 +97,10 @@ A build can wrap those commands in its own tasks; here they are shell snippets.
 
 ### Run an application and inspect the task graph
 
-The application plugin needs only the main class:
+The application plugin needs only the main class. `public class Main` declares a
+named container for code (`m04-01-classes-constructors`), and
+`public static void main(String[] args)` is the entry point from
+`m00-01-run-java`:
 
 ```java title="src/main/java/dev/example/Main.java"
 package dev.example;

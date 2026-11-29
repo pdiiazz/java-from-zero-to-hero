@@ -38,6 +38,12 @@ Before a class can be used, the JVM performs three operations defined by JVMS
   `<clinit>`: static field initializers and static blocks. It happens only after
   linking, and only once per class per defining loader.
 
+A **field** is a value stored in a class or object
+(`m04-01-classes-constructors`), and `static` means one copy shared by every
+object of that class (`m04-03-static-final-init`). An **interface** is a named
+contract of methods (`m04-08-abstract-vs-interface`), and a **cast** asks the
+compiler to treat a value as another type (`m04-07-polymorphism-casting`).
+
 Class loaders organise that work. The built-in loaders are the **bootstrap**
 loader (JVM-internal, represented as `null`), the **platform** loader (Java SE
 API and JDK run-time classes), and the **system** or **application** loader

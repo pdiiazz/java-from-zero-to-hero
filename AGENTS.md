@@ -2,6 +2,14 @@
 
 ## Agent skills
 
+### Course skills
+
+The four course skills live in `.opencode/skills/` (`java-teacher`,
+`java-exercise`, `java-mentor`, `java-debugger-teacher`). They share
+[`.opencode/course-reference.md`](.opencode/course-reference.md) for topic lookup
+and interaction rules. Java facts stay in the topic docs; skills point to topic
+ids.
+
 ### Issue tracker
 
 Issues live in ClickUp, reached through ClickUp's MCP server (`clickup_*` tools). See `docs/agents/issue-tracker.md`.

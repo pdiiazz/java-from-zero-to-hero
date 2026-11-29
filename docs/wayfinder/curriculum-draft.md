@@ -1,8 +1,9 @@
 # Curriculum draft (for review)
 
 Status: **approved by the user**. 14 modules, 66 topics, plus one appendix.
-Baseline Java 25 LTS. Audience: programmers who already program, new to Java.
-No frameworks.
+Baseline Java 25 LTS. Audience: **zero to hero** — learners new to programming
+and new to Java; this supersedes the earlier "already program" audience (map D1)
+per ClickUp spec `1an27bp9paq`. No frameworks.
 
 ## What changed in this revision
 

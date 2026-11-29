@@ -78,6 +78,11 @@ java -XX:+UseCompactObjectHeaders App   # opt-in layout
 
 ### Reference objects
 
+An **object** is a value built from a class (`m04-01-classes-constructors`), and
+`null` means "no object" (`m02-02-variables-scope`). The `<T>` in
+`SoftReference<T>` is a type parameter (`m05-01-generics`), and `implements`
+supplies the methods promised by an interface (`m04-08-abstract-vs-interface`).
+
 | Type | `get()` | Cleared when | Typical use |
 | --- | --- | --- | --- |
 | `SoftReference<T>` | referent, until cleared | at the collector's discretion under memory pressure | memory-sensitive caches |
