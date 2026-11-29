@@ -44,6 +44,21 @@ The modules below follow a path from the platform and language basics to collect
 - **A fixed topic structure** — every topic uses the same sections, with exercises and expected output.
 - **Agent-friendly by design** — stable topic IDs and frontmatter make the material easy for AI agents to navigate.
 
+## For AI agents and contributors
+
+Four course skills teach, drill, advise on and debug the topics in this repo.
+Their canonical files live in `.agents/skills/java-*`; OpenCode, Claude Code and
+Codex discover them through symlinks ([layout](docs/agents/course-skills.md)).
+
+- [java-teacher](.agents/skills/java-teacher/SKILL.md) — **Lesson**: teach a core-Java topic from the course docs; use when learning a concept.
+- [java-exercise](.agents/skills/java-exercise/SKILL.md) — **Practice**: create or grade exercises for a topic; use when drilling what you learned.
+- [java-mentor](.agents/skills/java-mentor/SKILL.md) — **Trade-off**: choose between core-Java options; use for a design decision.
+- [java-debugger-teacher](.agents/skills/java-debugger-teacher/SKILL.md) — **Reproduction**: diagnose a Java bug and teach the mechanism; use when code fails.
+
+All four follow the shared topic lookup and interaction rules in
+[`.agents/course-reference.md`](.agents/course-reference.md). To add or update a
+topic, use [`docs/_template.md`](docs/_template.md).
+
 ---
 
-MIT license · © 2026 Pablo Díaz
+[MIT license](LICENSE) · © 2026 Pablo Díaz
