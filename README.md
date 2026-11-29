@@ -37,6 +37,32 @@ The modules below follow a path from the platform and language basics to collect
 | 12 | M12 Language evolution | [12-language-evolution/](12-language-evolution/) | 1 + appendix |
 | 13 | M13 Design, testing and diagnostics | [13-design-testing/](13-design-testing/) | 4 |
 
+## How to use this repo
+
+```bash
+git clone https://github.com/pdiiazz/java-from-zero-to-hero
+cd java-from-zero-to-hero
+java -version
+```
+
+The course expects JDK 25. There is no build project: read a topic, run its
+snippets with `javac`, `java` or `jshell`, and work through the exercises. Start
+with [m00-01-run-java](00-getting-started/m00-01-run-java.md), then follow the
+`prerequisites` in each topic's frontmatter to choose what to read next.
+
+### Using the AI skills
+
+Invoke a skill by name in your coding agent; it reads the matching `SKILL.md`
+in `.agents/skills/java-*/`:
+
+- `/java-teacher teach me m04-05-inheritance-super` — a lesson from the course docs.
+- `/java-exercise practice m06-03-comparable-comparator` — exercises and feedback.
+- `/java-debugger-teacher why does this fail?` with a snippet — a diagnosis mapped to a topic id.
+
+See [For AI agents and contributors](#for-ai-agents-and-contributors) for the
+full skill list.
+
+
 ## Why this course
 
 - **Core Java only** — the language and standard library, with no frameworks.
